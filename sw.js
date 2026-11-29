@@ -1,38 +1,23 @@
-/* Service Worker — MathNova: يخزّن ملفات التطبيق والمكتبات (CDN) ليعمل دون إنترنت بعد أول تشغيل.
-   غيّر رقم الإصدار V عند أي تحديث لتُحدَّث الذاكرة المخزّنة. */
-const V = 'mathnova-v4';
-const CORE = ['./', 'index.html', 'style.css', 'script.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'logo.png', 'qr.png'];
-/* المكتبات الخارجية تُخزَّن مسبقاً (بدون إفشال التثبيت إن تعذّر أحدها) */
-const CDN = [
-  'https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/nerdamer.core.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Algebra.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Calculus.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Solve.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-  'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'
-];
-
-self.addEventListener('install', e => e.waitUntil(
-  caches.open(V).then(async c => {
-    await c.addAll(CORE);
-    await Promise.allSettled(CDN.map(u => fetch(u).then(r => r.ok && c.put(u, r))));
-  }).then(() => self.skipWaiting())
-));
-
-self.addEventListener('activate', e => e.waitUntil(
-  caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())
-));
-
-/* الاستراتيجية: من الذاكرة أولاً مع تحديثها من الشبكة في الخلفية */
+/* CALCORA — sw.js : شبكة أولاً مع نسخة احتياطية للعمل دون إنترنت (لا نسخ قديمة) */
+const V = 'calcora-v1.0.0';
+const FILES = ['./', 'index.html', 'style.css', 'engine.js', 'tools.js', 'script.js', 'manifest.webmanifest', 'offline.html', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('message', e => { if (e.data === 'SKIP') self.skipWaiting(); });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(hit => {
-    const net = fetch(e.request).then(r => {
-      if (r && (r.ok || r.type === 'opaque')) { const cp = r.clone(); caches.open(V).then(c => c.put(e.request, cp)); }
-      return r;
-    }).catch(() => hit || caches.match('index.html'));
-    return hit || net;
-  }));
+  const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    const c = await caches.open(V);
+    try {
+      /* مهلة 4 ثوانٍ للشبكة ثم النسخة المخزنة */
+      const net = await Promise.race([fetch(r), new Promise((_, rej) => setTimeout(rej, 4000))]);
+      if (net && net.ok) c.put(r, net.clone());
+      return net;
+    } catch (_) {
+      const hit = await c.match(r, { ignoreSearch: true });
+      if (hit) return hit;
+      if (r.mode === 'navigate') return (await c.match('index.html')) || (await c.match('offline.html'));
+      return new Response('', { status: 503 });
+    }
+  })());
 });

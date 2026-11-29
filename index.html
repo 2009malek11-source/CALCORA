@@ -1,85 +1,53 @@
 <!DOCTYPE html>
-<!-- MathNova — الحاسبة العلمية الذكية (PWA) — الهيكل الرئيسي. كل المحتوى الديناميكي يُبنى في script.js -->
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MathNova — الحاسبة العلمية الذكية</title>
-<meta name="description" content="آلة حاسبة علمية شاملة: رياضيات، فيزياء، كيمياء، ميكانيكا مع شرح الخطوات والتعرف على الصور">
-<meta name="theme-color" content="#0b1020">
-
-<!-- ===== إعدادات PWA ===== -->
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<title>CALCORA — Every Calculation, One Place.</title>
+<meta name="description" content="CALCORA منصة حاسبات رقمية متكاملة: أساسية، علمية، نسب، مالية، تاريخ، وحدات، هندسة ومعمارية. تعمل دون إنترنت.">
+<meta name="theme-color" content="#050b1f">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MathNova">
-
-<!-- ===== الخطوط والأيقونات (CDN) ===== -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta name="apple-mobile-web-app-title" content="CALCORA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="style.css">
+<script>
+/* تطبيق الثيم قبل الرسم لتفادي الوميض */
+try{var s=JSON.parse(localStorage.getItem('calcora.v1')||'{}'),t=s.theme||'system';
+document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;
+if(s.lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}
+</script>
 </head>
 <body>
-
-<div class="app" id="app">
-
-  <!-- ===== اللوحة الجانبية (قابلة للطي) ===== -->
-  <aside class="side glass" id="side">
-    <div class="brand">
-      <img src="icon-192.png" alt="" width="30" height="30" style="border-radius:8px"><b>MathNova</b>
-      <button class="icon" id="collapse" aria-label="طي اللوحة"><i class="fa-solid fa-angles-right"></i></button>
-    </div>
-
-    <!-- شريط بحث متحرك عن الأدوات والقوانين -->
-    <div class="search">
-      <input id="q" placeholder="ابحث عن أداة أو قانون…" autocomplete="off">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <div id="hits"></div>
-    </div>
-
-    <nav id="nav"></nav>
-
-    <!-- زر التثبيت مع شريط تقدّم -->
-    <button class="inst" id="installBtn"><span class="fill"></span><i class="fa-solid fa-download"></i><b>تثبيت التطبيق</b></button>
-  </aside>
-
-  <!-- ===== مساحة العمل ===== -->
-  <main class="main">
-    <header class="top">
-      <h1 id="title"></h1>
-      <button class="icon" id="histToggle" aria-label="السجل"><i class="fa-solid fa-clock-rotate-left"></i></button>
-    </header>
-    <section id="view"></section>
-  </main>
-
-  <!-- ===== سجل العمليات ===== -->
-  <aside class="hist glass" id="hist">
-    <h3><i class="fa-solid fa-clock-rotate-left"></i> السجل
-      <button class="icon" id="clearHist" title="مسح السجل"><i class="fa-solid fa-trash"></i></button></h3>
-    <ul id="histList"></ul>
-  </aside>
+<!-- ===== المقدمة الافتتاحية (5 ثوانٍ) ===== -->
+<div id="intro" role="presentation">
+  <div class="in-sym" aria-hidden="true"><span>+</span><span>−</span><span>×</span><span>÷</span><span>π</span><span>√</span><span>∑</span><span>%</span><span>∞</span></div>
+  <div class="in-box">
+    <svg class="in-logo" viewBox="0 0 88 56" aria-hidden="true"><defs><linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="#22e3ff"/><stop offset=".55" stop-color="#1a8cff"/><stop offset="1" stop-color="#8a6bff"/></linearGradient></defs><path pathLength="100" d="M44 28C36 14 18 12 14 28c-3 14 20 18 30 0 10-18 33-14 30 0-4 16-22 14-30 0z" fill="none" stroke="url(#ig)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1 class="in-name" aria-label="CALCORA"><span>C</span><span>A</span><span>L</span><span>C</span><span>O</span><span>R</span><span>A</span></h1>
+    <p class="in-tag">Every Calculation, One Place.</p>
+    <div class="in-bar"><i></i></div>
+  </div>
+  <button type="button" id="intro-skip">تخطي ›</button>
 </div>
-
-<!-- شريط تنقل زجاجي للهاتف -->
-<nav class="gnav glass" id="gnav"></nav>
-
-<!-- نافذة منبثقة -->
-<div class="modal" id="modal" hidden>
-  <div class="card"><div id="modalBody"></div><button class="btn" id="modalClose">حسناً</button></div>
-</div>
-
-<!-- ===== المكتبات العالمية (CDN) بإصدارات ثابتة ===== -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/nerdamer.core.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Algebra.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Calculus.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Solve.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<div class="blob blob-a"></div><div class="blob blob-b"></div>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;color:#fff">CALCORA يحتاج إلى تفعيل JavaScript | CALCORA requires JavaScript.</p></noscript>
+<script>
+/* إغلاق المقدمة بعد 5 ثوانٍ أو عند التخطي (مستقل عن باقي الملفات حتى لا تعلق) */
+(function(){var el=document.getElementById('intro'),done=false,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){el.remove();},700);}
+setTimeout(end,red?2500:5000);
+document.getElementById('intro-skip').onclick=end;
+addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' ')end();});})();
+</script>
+<script src="engine.js"></script>
+<script src="tools.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
