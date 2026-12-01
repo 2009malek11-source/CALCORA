@@ -197,7 +197,7 @@ h1.pt{font-size:1.5rem;margin:0 4px 14px}.gh{font-size:1.05rem;margin:18px 4px 1
 }
 @media (max-width:759px) and (max-height:700px){.main{grid-auto-rows:54px}}
 @media (min-width:760px) and (max-width:1099px){.liquid{display:none}.only-m{display:none}.qm{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){#app *,#app *::before,#app *::after,.blob,#toast{animation:none!important;transition:none!important}}
 /* ---- تعديلات إضافية ---- */
 .ibtn.on svg{fill:currentColor}
 .msearch{display:none}.msearch .srch{width:100%}
@@ -233,3 +233,133 @@ background:radial-gradient(900px 600px at 50% 40%,#0c2a73 0%,#050b1f 62%,#02050f
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}.in-bar i{animation:none;transform:none}}
 /* منع انعكاس الأقواس وترتيب التعبيرات الرياضية داخل صفحة RTL */
 .pad,.d-expr,.d-res:not(.err),.hrow span,.f input[inputmode],.rr b,.res code,.rmain b{unicode-bidi:bidi-override}
+
+/* ---- إضافات: هوية، مشاركة، QR، إعدادات، جولة، قانوني ---- */
+.grow{flex:1;min-width:0}.mut{color:var(--mut)}.when{color:var(--mut);font-size:.78rem;white-space:nowrap}
+.msearch{gap:10px;align-items:center;margin-bottom:12px}.sq50{width:50px;height:50px;border-radius:16px;flex:none}
+.center{justify-content:center}
+.lw{position:relative}.lmenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:40;min-width:170px;padding:6px;border-radius:16px;background:var(--bg);border:1px solid var(--gb);box-shadow:var(--sh);display:flex;flex-direction:column;direction:ltr}
+.lmenu button{padding:10px 14px;border-radius:10px;text-align:start}.lmenu button:hover{background:rgba(120,170,255,.15)}.lmenu button.on{background:linear-gradient(180deg,var(--ac),var(--ac2));color:#fff}
+.seg.wrap{flex-wrap:wrap;border-radius:14px}
+.dot{background:linear-gradient(135deg,var(--c1),var(--c2))}
+.d-cyan{--c1:#22b8ff;--c2:#0a6cff}.d-violet{--c1:#a78bfa;--c2:#6d4aff}.d-emerald{--c1:#2ee6a6;--c2:#08a273}.d-amber{--c1:#ffc43c;--c2:#f08400}.d-rose{--c1:#ff7aa8;--c2:#e0245e}
+[data-ac=rose]{--ac:#ff7aa8;--ac2:#e0245e}
+.sc{text-align:center}.sc h3{text-align:start}
+.qrw{display:flex;justify-content:center;margin:6px 0 12px}
+#qr{width:min(100%,340px);height:auto;aspect-ratio:1024/1200;border-radius:28px;box-shadow:0 18px 50px rgba(109,74,255,.45),0 0 0 1px var(--gb)}
+.url{direction:ltr;word-break:break-all;color:var(--mut);font-size:.85rem;margin-bottom:12px}
+.offst{font-weight:600;margin:6px 0}.offst.okk{color:var(--ok)}
+progress{width:100%;height:10px;border-radius:8px;border:0;overflow:hidden;accent-color:var(--ac2);margin:6px 0}
+.bdg{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.78rem;margin-bottom:8px;border:1px solid var(--gb)}
+.bdg.est{background:rgba(255,190,60,.14);color:#ffbe3c;border-color:rgba(255,190,60,.4)}.bdg.ex{background:rgba(47,224,160,.12);color:var(--ok);border-color:rgba(47,224,160,.4)}
+[data-theme=light] .bdg.est{color:#9a6200}[data-theme=light] .bdg.ex{color:#0a7a54}
+.rnote{color:var(--mut);font-size:.8rem;margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px 14px}.links a,.fl a,.legnav a{color:var(--ac)}
+.fc{text-align:center}.fl{display:block;font-size:.8rem;margin-top:2px}
+.legal h2{font-size:1.1rem;margin:18px 0 6px}.legal p,.legal li{color:var(--tx);opacity:.9;margin-bottom:8px}.legal ul{padding-inline-start:22px;margin-bottom:8px}.legnav{margin-top:18px;font-size:.88rem}
+.modal .glass{max-height:90vh;max-height:90dvh;overflow:auto;position:relative;width:min(100%,520px)}
+.modal .tx{position:absolute;top:10px;inset-inline-end:10px}
+.tour .glass{text-align:center;padding-top:34px}.tbig{display:grid;place-items:center;margin:0 auto 10px;width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,rgba(138,107,255,.3),rgba(34,184,255,.25));border:1px solid var(--gb);color:var(--ac)}
+.tbig .i{width:42px;height:42px}.tbig.logo2{background:none;border:0;width:120px}.tbig.logo2 svg{width:110px;height:72px;filter:drop-shadow(0 0 12px var(--ac))}
+.tour p{color:var(--mut);margin:8px 0 14px}.tour .chip.on{background:linear-gradient(180deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.dotsrow{display:flex;gap:7px;justify-content:center;margin:14px 0 4px}.dotsrow i{width:8px;height:8px;border-radius:50%;background:rgba(147,169,210,.35);transition:.3s}.dotsrow i.on{width:22px;border-radius:6px;background:var(--ac)}
+.guide details{border:1px solid var(--gb);border-radius:14px;margin-bottom:8px;background:rgba(120,170,255,.06)}.guide summary{cursor:pointer;padding:12px 14px;font-weight:600}.guide ol{padding-inline:36px 14px;padding-bottom:12px;color:var(--mut)}.guide li{margin-bottom:6px}
+.gnote{padding-inline-start:20px;color:var(--mut);font-size:.88rem;margin:10px 0 14px}
+.modal .glass>.btn{margin-top:6px}
+html[data-motion=off] #app *,html[data-motion=off] #app *::before,html[data-motion=off] #app *::after,html[data-motion=off] .blob,html[data-motion=off] #toast{animation:none!important;transition:none!important}
+html[data-motion=off] .blob{display:none}
+@media (max-width:759px){.hdr{gap:8px}.logo small{font-size:.7rem}.gear{width:40px;height:40px}.seg.wrap button{padding:8px 12px}}
+@media (max-width:380px){.logo svg{width:46px;height:32px}.logo b{font-size:1.35rem;letter-spacing:.1em}.logo small{display:none}.tg{width:68px}.tg[aria-checked=true] i{transform:translateX(28px)}}
+
+/* ---- رأس الصفحة للعروض المتوسطة: أيقونات فقط حتى لا يفيض ---- */
+.sw{height:34px;width:58px}.sw::after{width:26px;height:26px}.sw::after{top:4px}.sw[aria-checked=true]::after{inset-inline-start:29px}
+.hrow>button.use{min-height:44px;align-items:center}
+@media (max-width:1279px){.nav{gap:8px;margin-inline-start:14px}.nav a{padding:12px 15px}.nav a span{display:none}.logo small{display:none}.hdr{padding-inline:16px}}
+@media (min-width:760px) and (max-width:899px){.logo b{font-size:1.7rem}.lang span{display:none}.lang{padding:10px 12px}}
+/* ---- رأس الهاتف: يتسع للشعار + المفتاح + أيقونتين بلا فيضان ---- */
+@media (max-width:759px){.logo{gap:8px;min-width:0}.logo svg{width:46px;height:31px}.logo b{font-size:1.4rem;letter-spacing:.1em}.logo small{font-size:.6rem;margin-top:2px}.tg{width:66px;height:36px}.tg i{width:26px;height:26px}.tg[aria-checked=true] i{transform:translateX(30px)}.gear{width:38px;height:38px}.hdr .sp{min-width:0}}
+@media (max-width:400px){.logo small{display:none}}
+.seg{max-width:100%}.seg.wrap{flex:0 1 auto;justify-content:flex-start}.seg.wrap button{flex:0 1 auto}
+.sr>*{min-width:0}.sr>div:first-child{flex:1 1 180px}
+/* ---- شبكة المفاتيح تنكمش بدل أن توسّع الصفحة على الشاشات الضيقة (320px) ---- */
+.fnr{grid-template-columns:repeat(6,minmax(0,1fr))}.main{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:759px){.main{grid-template-columns:repeat(4,minmax(0,1fr))}.modes button{min-width:0;padding-inline:4px;font-size:.9rem}.qm{grid-template-columns:repeat(3,minmax(0,1fr))}.qm a{min-width:0;font-size:.8rem;padding:9px}}
+@media (max-width:359px){.k{font-size:1.6rem}.fnr .k{font-size:.9rem}.modes button{font-size:.8rem}.modes .i{display:none}.d-res{font-size:2.8rem}}
+.k,.modes button,.qm a{min-width:0}
+.hrow{flex-wrap:wrap}.hrow>button.use{flex:1 1 55%;min-width:140px}
+/* ---- نصوص لغات أطول (فرنسية/تركية/إسبانية): تلتف بدل أن تفيض ---- */
+.cats{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+.cc{min-width:0}.cc>span{min-width:0;overflow-wrap:anywhere}
+@media (max-width:759px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:399px){.cats{grid-template-columns:minmax(0,1fr)}}
+.btn{max-width:100%;text-align:center;white-space:normal;line-height:1.3}
+.tc a span,.chip,.qg a span,.qm a span,.sb nav a span{min-width:0;overflow-wrap:anywhere}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.seg{flex-wrap:wrap}
+/* ---- شاشة التحميل بالنقاط (عند ضعف الاتصال) ---- */
+.dots-ld{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;color:#cfe0ff;padding:24px}
+.dots-ld p{color:#93a9d2;font-size:.95rem;max-width:30ch}
+.dots-ld .dd{display:flex;gap:12px}.dots-ld .dd i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#22b8ff);box-shadow:0 0 14px rgba(34,184,255,.7);animation:dotb 1.2s ease-in-out infinite}
+.dots-ld .dd i:nth-child(2){animation-delay:.18s}.dots-ld .dd i:nth-child(3){animation-delay:.36s}.dots-ld .dd i:nth-child(4){animation-delay:.54s}.dots-ld .dd i:nth-child(5){animation-delay:.72s}
+@keyframes dotb{0%,80%,100%{transform:scale(.5);opacity:.35}40%{transform:scale(1.15);opacity:1}}
+#dots{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(900px 600px at 50% 40%,#0c2a73 0%,#050b1f 62%,#02050f 100%);transition:opacity .4s}
+#dots.hide{display:none!important}
+.boot{min-height:100dvh;background:radial-gradient(900px 600px at 50% 40%,#0c2a73 0%,#050b1f 62%,#02050f 100%)}
+@media (prefers-reduced-motion:reduce){.dots-ld .dd i{animation-duration:2.4s}}
+.art{display:block;margin:0 auto 10px;max-width:180px;height:auto;opacity:.95}
+html.framed body{margin:0;display:grid;place-items:center;min-height:100vh;background:#050b1f;color:#eaf2ff;text-align:center}html.framed a{color:#22b8ff}
+/* =====================================================================
+   أنميشن الأجواء والمتعة — transform/opacity فقط، ويُعطَّل بـ «تقليل الحركة» وبتفضيل النظام
+   ===================================================================== */
+/* نجوم خلفية تتلألأ بهدوء */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 28% 72%,#bfe3ff,transparent),radial-gradient(1.8px 1.8px at 47% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 63% 58%,#d9ccff,transparent),radial-gradient(1.6px 1.6px at 78% 24%,#fff,transparent),radial-gradient(1.2px 1.2px at 91% 80%,#bfe3ff,transparent),radial-gradient(1.4px 1.4px at 7% 90%,#fff,transparent),radial-gradient(1.2px 1.2px at 56% 92%,#fff,transparent),radial-gradient(1.4px 1.4px at 86% 44%,#d9ccff,transparent);animation:twinkle 7s ease-in-out infinite alternate}
+[data-theme=light] body::before{opacity:.18}
+@keyframes twinkle{from{opacity:.25}to{opacity:.7}}
+/* الشعار يطفو بخفة */
+.logo svg{animation:floaty 6s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-3px) scale(1.04)}}
+/* ظهور متتابع للبطاقات والعناصر */
+.tgrid>*,.cats>*,.chips>*,.qg>*,.qm>*,.set>*{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
+.tgrid>:nth-child(2),.cats>:nth-child(2),.chips>:nth-child(2),.qg>:nth-child(2),.qm>:nth-child(2),.set>:nth-child(2){animation-delay:.05s}
+.tgrid>:nth-child(3),.cats>:nth-child(3),.chips>:nth-child(3),.qg>:nth-child(3),.qm>:nth-child(3),.set>:nth-child(3){animation-delay:.1s}
+.tgrid>:nth-child(4),.cats>:nth-child(4),.chips>:nth-child(4),.qg>:nth-child(4),.qm>:nth-child(4),.set>:nth-child(4){animation-delay:.15s}
+.tgrid>:nth-child(5),.cats>:nth-child(5),.chips>:nth-child(5),.qg>:nth-child(5),.qm>:nth-child(5),.set>:nth-child(5){animation-delay:.2s}
+.tgrid>:nth-child(n+6),.cats>:nth-child(n+6),.chips>:nth-child(n+6),.qg>:nth-child(n+6),.qm>:nth-child(n+6),.set>:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.tc,.cc,.qg a,.qm a,.chip{transition:transform .25s,box-shadow .25s,border-color .25s}
+.tc:hover,.cc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(34,184,255,.22),var(--sh)}
+.tc:active,.cc:active,.qg a:active,.qm a:active,.chip:active{transform:scale(.97)}
+/* وميض لمعان يعبر شاشة الحاسبة */
+.disp{overflow:hidden}.disp::after{content:"";position:absolute;inset:-40% auto -40% -30%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(0) skewX(-18deg);animation:sheen 9s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,70%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(520%) skewX(-18deg)}}
+/* مفاتيح: نبضة ضغط وتوهج */
+.k{position:relative;overflow:hidden}
+.k::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.35),transparent 60%);opacity:0;transform:scale(.4)}
+.k:active::after{opacity:1;transform:scale(1.3);transition:transform .35s,opacity .35s}
+.k.eq{animation:eqglow 3.2s ease-in-out infinite}@keyframes eqglow{50%{box-shadow:0 0 34px rgba(34,184,255,.85)}}
+/* نبضة عند تغيّر النتيجة */
+.d-res.pop{animation:popres .35s cubic-bezier(.2,1.4,.4,1)}@keyframes popres{from{transform:scale(.92);opacity:.5;filter:blur(2px)}}
+/* شرارات عند = */
+.spark{position:absolute;inset:0;pointer-events:none;z-index:3}
+.spark i{position:absolute;inset-inline-end:34px;bottom:26px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#22e3ff);box-shadow:0 0 10px #22b8ff;animation:spk .75s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* قلب المفضلة */
+.ibtn.boing svg{animation:boing .5s cubic-bezier(.2,1.6,.4,1)}@keyframes boing{30%{transform:scale(1.5) rotate(-8deg)}70%{transform:scale(.9)}}
+/* لمعان رقم النتيجة */
+.rmain b{background:linear-gradient(100deg,var(--ac) 0 42%,#fff 50%,var(--ac) 58% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.3s ease .15s both}
+@keyframes shine{from{background-position:0 0}to{background-position:100% 0}}
+.bdg{animation:rise .4s both}
+/* نوافذ، جولة، تذكير تثبيت */
+.modal{animation:fadein .25s both}.modal .glass{animation:zoomin .35s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes fadein{from{opacity:0}}@keyframes zoomin{from{opacity:0;transform:scale(.88) translateY(18px)}}
+.tbig{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.tour h3,.tour p,.tour .chips{animation:rise .45s both}.tour p{animation-delay:.06s}
+.btn.pri[data-a=install]{animation:breath 3s ease-in-out infinite}@keyframes breath{50%{box-shadow:0 0 0 6px rgba(34,184,255,.18),0 8px 26px rgba(10,108,255,.55)}}
+/* تنقل سفلي زجاجي: ارتداد خفيف */
+.liquid a:active{transform:scale(.92)}.liquid a.on .i{animation:boing .45s}
+.sw::after{transition:inset-inline-start .25s cubic-bezier(.3,1.5,.5,1)}
+.qrw #qr{animation:zoomin .6s both}
+.art{animation:bob 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body::before,.logo svg,.disp::after,.k.eq,.tbig,.art,.btn.pri[data-a=install]{animation:none!important}}
+html[data-motion=off] body::before,html[data-motion=off] .logo svg{animation:none!important}
+.nojs{max-width:720px;margin:0 auto;padding:32px 20px;line-height:1.8}.nojs a{color:#22b8ff}

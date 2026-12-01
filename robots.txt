@@ -1,0 +1,6 @@
+# CALCORA — robots.txt
+# ملاحظة: محركات البحث تقرأ robots.txt من جذر النطاق فقط (https://2009malek11-source.github.io/robots.txt).
+# هذا الملف يُستخدم كما هو عند نشر CALCORA على نطاق مخصص أو على مستودع المستخدم الجذري.
+User-agent: *
+Allow: /
+Sitemap: https://2009malek11-source.github.io/CALCORA/sitemap.xml

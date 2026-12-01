@@ -7,12 +7,21 @@
   'use strict';
   const C = { lang: 'ar' };
 
-  /* ---------- الترجمة: يقسم النص عند أول | ---------- */
+  /* ---------- اللغات: العربية والإنجليزية داخل النص، وغيرهما عبر قاموس مفتاحه النص الإنجليزي ---------- */
+  C.LANGS = [['ar', 'العربية', 'rtl', 'ar'], ['en', 'English', 'ltr', 'en-US'], ['fr', 'Français', 'ltr', 'fr-FR'], ['es', 'Español', 'ltr', 'es-ES'], ['tr', 'Türkçe', 'ltr', 'tr-TR']];
+  C.DICT = {};
+  C.prec = null;                       /* دقة العرض العشرية المختارة (null = تلقائي) */
   C.T = s => {
     if (typeof s !== 'string') return s;
     const i = s.indexOf('|');
-    return i < 0 ? s : (C.lang === 'ar' ? s.slice(0, i) : s.slice(i + 1));
+    if (i < 0) return s;
+    if (C.lang === 'ar') return s.slice(0, i);
+    const en = s.slice(i + 1);
+    if (C.lang === 'en') return en;
+    const d = C.DICT[C.lang];
+    return (d && d[en]) || en;          /* ما لا ترجمة له يظهر بالإنجليزية */
   };
+  const lc = () => (C.LANGS.find(l => l[0] === C.lang) || C.LANGS[1])[3];
 
   /* ---------- الأخطاء الحسابية ---------- */
   class CalcErr extends Error {}
@@ -153,7 +162,7 @@
   };
 
   /* ---------- تنسيق الأرقام ---------- */
-  const loc = () => C.lang === 'ar' ? 'ar-u-nu-latn' : 'en-US';
+  const loc = () => lc() + '-u-nu-latn';
   /* نص قابل للقراءة مرة أخرى بالمحلل (بدون فواصل آلاف) */
   C.plain = n => {
     n = clean(n); const a = Math.abs(n);
@@ -164,7 +173,7 @@
     return new Intl.NumberFormat('en-US', { useGrouping: false, maximumFractionDigits: 20 }).format(n).replace('-', '−');
   };
   /* تنسيق للعرض مع فواصل الآلاف */
-  C.fmt = (n, dec = 4) => new Intl.NumberFormat(loc(), { maximumFractionDigits: dec }).format(clean(+n));
+  C.fmt = (n, dec = 4) => new Intl.NumberFormat(loc(), { maximumFractionDigits: dec > 0 && C.prec != null ? C.prec : dec }).format(clean(+n));
   /* تنسيق بعدد أرقام معنوية (للمحوّل) */
   C.fsig = (n, s = 10) => new Intl.NumberFormat(loc(), { maximumSignificantDigits: s }).format(+n);
 
@@ -200,7 +209,7 @@
     return { y: Math.floor(mo / 12), m: mo % 12, d: Math.round((b.t - anchor) / 864e5) };
   };
   C.todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-  C.fd = (t, o) => new Intl.DateTimeFormat(C.lang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : 'en-US', Object.assign({ weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }, o)).format(new Date(t));
+  C.fd = (t, o) => new Intl.DateTimeFormat(lc() + '-u-ca-gregory-nu-latn', Object.assign({ weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }, o)).format(new Date(t));
 
   root.CALC = C;
   if (typeof module !== 'undefined' && module.exports) module.exports = C;

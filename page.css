@@ -1,0 +1,6 @@
+/* CALCORA — page.css : تنسيق الصفحات الثابتة (قانونية و404) */
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 600px at 80% -10%,#0b2060,#050b1f 60%);color:#eaf2ff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.8;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap;direction:ltr}.brand{font-size:1.4rem;letter-spacing:.14em;font-weight:600;color:#eaf2ff;text-decoration:none}
+main{max-width:820px;margin:0 auto;padding:10px 20px 30px}h1{font-size:1.6rem}h2{font-size:1.1rem;margin-top:22px;color:#cfe0ff}p,li{color:#d4e0f7}ul{padding-inline-start:22px}hr{border:0;border-top:1px solid rgba(130,175,255,.25);margin:34px 0}
+a{color:#22b8ff}.btn{display:inline-block;padding:10px 20px;border-radius:14px;background:linear-gradient(180deg,#22b8ff,#0a6cff);color:#fff;text-decoration:none}
+footer{text-align:center;padding:20px;color:#93a9d2;font-size:.9rem}footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-bottom:8px}

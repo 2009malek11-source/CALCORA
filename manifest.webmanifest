@@ -1,21 +1,107 @@
 {
-  "id": "./",
+  "id": "calcora-pwa-7d41c9e2",
   "name": "CALCORA — Every Calculation, One Place.",
   "short_name": "CALCORA",
-  "description": "منصة حاسبات رقمية متكاملة تعمل دون إنترنت",
+  "description": "منصة حاسبات رقمية تعمل دون إنترنت: أساسية، علمية، نسب، مالية عامة، تاريخ، وحدات، هندسة | Offline calculator platform",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#050b1f",
   "theme_color": "#050b1f",
-  "categories": ["utilities", "productivity"],
+  "categories": [
+    "utilities",
+    "productivity",
+    "education"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "screenshot-narrow-1.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Calculator"
+    },
+    {
+      "src": "screenshot-narrow-2.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tools"
+    },
+    {
+      "src": "screenshot-wide-1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Desktop"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "نسبة مئوية | Percentage",
+      "short_name": "%",
+      "url": "./index.html?source=shortcut#/tool/pctOf",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "محوّل الأطوال | Length converter",
+      "short_name": "Units",
+      "url": "./index.html?source=shortcut#/tool/u-len",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "حساب العمر | Age calculator",
+      "short_name": "Age",
+      "url": "./index.html?source=shortcut#/tool/age",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

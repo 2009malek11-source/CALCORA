@@ -1,0 +1,4 @@
+/* CALCORA — offline.css (صفحة عدم الاتصال، ملف خارجي ليتوافق مع CSP) */
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050b1f;color:#eaf2ff;font-family:system-ui,Tahoma,Arial,sans-serif;text-align:center;padding:24px}
+b{font-size:2rem;letter-spacing:.14em;display:block;margin-bottom:8px}p{color:#93a9d2}
+a{display:inline-block;margin-top:16px;padding:12px 28px;border-radius:14px;background:linear-gradient(180deg,#22b8ff,#0a6cff);color:#fff;text-decoration:none}

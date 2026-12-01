@@ -304,21 +304,21 @@
     grp: A1, ...LU, warn: WARN, fields: [N('l', 'الطول|Length', 5), N('w', 'العرض|Width', 4)],
     run: (v, c) => ok([['مساحة السقف (مسطح)|Ceiling area (flat)', Ar(v.l * v.w, c)], ['طول حواف السقف|Edge length', Ln(2 * (v.l + v.w), c)]], 'A = l × w', 'يفترض الحساب سقفاً مسطحاً؛ للأسقف المائلة تزداد المساحة الفعلية.|Assumes a flat ceiling; sloped ceilings have a larger real area.')
   });
-  add('concrete', 'eng', 'cube', 'حجم الخرسانة|Concrete volume', {
+  add('concrete', 'eng', 'cube', 'حجم الخرسانة|Concrete volume', { est: 'يفترض صبّاً منتظم الأبعاد دون فاقد خاص أو تسليح أو أساسات غير منتظمة؛ ليس تصميماً إنشائياً.|Assumes a regular pour with no special losses, reinforcement or irregular foundations; not a structural design.',
     grp: A1, ...LU, warn: WARN, fields: [N('l', 'الطول|Length', 6), N('w', 'العرض|Width', 4), N('th', 'السماكة (سم)|Thickness (cm)', 15), Z('ws', 'نسبة الهدر (%)|Waste (%)', 5, { v: '5', max: 100 })],
     run: (v, c) => {
       const V = v.l * c.f * v.w * c.f * v.th / 100, Vw = V * (1 + v.ws / 100);
       return ok([['الحجم مع الهدر|Volume incl. waste', fmt(Vw, 3) + ' m³'], ['الحجم الصافي|Net volume', fmt(V, 3) + ' m³'], ['بالأمتار المكعبة → لتر|In liters', fmt(Vw * 1000, 0) + ' L']], 'V = l × w × (thickness ÷ 100)\nV₍waste₎ = V × (1 + waste%)', 'نحوّل الأبعاد إلى أمتار، ونضرب مساحة الصب في السماكة، ثم نضيف نسبة الهدر.|Convert to meters, multiply the pour area by thickness, then add waste.');
     }
   });
-  add('excavation', 'eng', 'cube', 'حجم الحفر|Excavation volume', {
+  add('excavation', 'eng', 'cube', 'حجم الحفر|Excavation volume', { est: 'يفترض حفرة منتظمة بجوانب رأسية؛ لا يشمل ميل الجوانب الآمن ولا طبيعة التربة الفعلية ولا أعمال الدعم.|Assumes a regular pit with vertical sides; excludes safe side slopes, actual soil behaviour and shoring.',
     grp: A1, ...LU, warn: WARN, fields: [N('l', 'الطول|Length', 10), N('w', 'العرض|Width', 6), N('d', 'العمق|Depth', 1.5), Z('sw', 'نسبة انتفاخ التربة بعد الحفر (%)|Soil swell after digging (%)', 25, { v: '0', max: 100 })],
     run: (v, c) => {
       const V = v.l * v.w * v.d * c.f ** 3;
       return ok([['حجم الحفر (في الموقع)|Bank volume', fmt(V, 3) + ' m³'], ['حجم التربة بعد الانتفاخ|Loose volume', fmt(V * (1 + v.sw / 100), 3) + ' m³']], 'V = l × w × d\nV₍loose₎ = V × (1 + swell%)', 'حجم الحفر = الطول × العرض × العمق؛ وتزداد التربة حجماً بعد الحفر بنسبة الانتفاخ.|Excavation = length × width × depth; soil expands after digging by the swell percentage.');
     }
   });
-  add('tileArea', 'eng', 'ruler', 'كمية البلاط التقريبية|Approximate tile quantity', {
+  add('tileArea', 'eng', 'ruler', 'كمية البلاط التقريبية|Approximate tile quantity', { est: 'يفترض سطحاً مستطيلاً بلا قطع أو فتحات؛ نسبة الهدر تقديرية وتختلف حسب نمط التركيب.|Assumes a rectangular surface with no cut-outs; waste is an estimate and depends on the layout pattern.',
     grp: A1, ...LU, warn: WARN, fields: [N('l', 'طول المساحة|Area length', 5), N('w', 'عرض المساحة|Area width', 4), Z('ws', 'نسبة الهدر (%)|Waste (%)', 10, { v: '10', max: 100 }), N('bx', 'تغطية العلبة (م²) – اختياري|Box coverage (m²) – optional', 1.44, { opt: true })],
     run: (v, c) => {
       const A = v.l * v.w * c.f * c.f, Aw = A * (1 + v.ws / 100), rows = [['المساحة المطلوب شراؤها|Area to buy', fmt(Aw, 2) + ' m²'], ['المساحة الصافية|Net area', fmt(A, 2) + ' m²']];
@@ -326,14 +326,14 @@
       return ok(rows, 'A × (1 + waste%)', 'المساحة × (1 + نسبة الهدر)، وتُقرَّب العلب لأعلى.|Area × (1 + waste), boxes rounded up.');
     }
   });
-  add('tileCount', 'eng', 'ruler', 'عدد البلاطات|Number of tiles', {
+  add('tileCount', 'eng', 'ruler', 'عدد البلاطات|Number of tiles', { est: 'يفترض سطحاً مستطيلاً وبلاطاً منتظماً؛ الهدر وأنماط القص تقديرية.|Assumes a rectangular surface and regular tiles; waste and cutting patterns are estimates.',
     grp: A1, ...LU, warn: WARN, fields: [N('l', 'طول المساحة|Area length', 5), N('w', 'عرض المساحة|Area width', 4), N('tl', 'طول البلاطة (سم)|Tile length (cm)', 60), N('tw', 'عرض البلاطة (سم)|Tile width (cm)', 60), Z('g', 'عرض الفاصل (مم)|Joint width (mm)', 3, { v: '0', max: 50 }), Z('ws', 'نسبة الهدر (%)|Waste (%)', 10, { v: '10', max: 100 })],
     run: (v, c) => {
       const A = v.l * v.w * c.f * c.f, pa = (v.tl + v.g / 10) * (v.tw + v.g / 10) / 1e4, n = Math.ceil(A / pa - 1e-9), nw = Math.ceil(n * (1 + v.ws / 100) - 1e-9);
       return ok([['العدد مع الهدر|Count incl. waste', fmt(nw, 0)], ['العدد الصافي|Net count', fmt(n, 0)], ['المساحة|Area', fmt(A, 2) + ' m²']], 'n = ⌈ A ÷ (tile + joint)² ⌉\nn × (1 + waste%)', 'نقسم المساحة على مساحة البلاطة مع الفاصل ونقرّب لأعلى ثم نضيف الهدر.|Divide the area by the tile area including joints, round up, then add waste.');
     }
   });
-  add('paint', 'eng', 'ruler', 'كمية الدهان التقريبية|Approximate paint quantity', {
+  add('paint', 'eng', 'ruler', 'كمية الدهان التقريبية|Approximate paint quantity', { est: 'تختلف التغطية بين المنتجات والأسطح؛ راجع بيانات المصنّع.|Coverage varies by product and surface; check the manufacturer’s data.',
     grp: A1, ...LU, warn: WARN, fields: [N('l', 'طول الغرفة|Room length', 5), N('w', 'عرض الغرفة|Room width', 4), N('h', 'ارتفاع الجدار|Wall height', 3), Z('o', 'مساحة الفتحات بنفس الوحدة²|Openings area, same unit²', 4, { v: '0' }), S('s', 'الأسطح|Surfaces', [['w', 'الجدران فقط|Walls only'], ['wc', 'الجدران والسقف|Walls + ceiling']]), N('k', 'عدد الطبقات|Coats', 2, { v: '2', int: true, max: 10 }), N('cv', 'تغطية اللتر (م²/لتر)|Coverage (m²/L)', 10, { v: '10', max: 100 }), Z('ws', 'نسبة الهدر (%)|Waste (%)', 10, { v: '10', max: 100 })],
     run: (v, c) => {
       const A = 2 * (v.l + v.w) * v.h + (v.s === 'wc' ? v.l * v.w : 0) - v.o; if (A <= 0) bad('مساحة الفتحات أكبر من مساحة الأسطح|Openings exceed the surface area');
@@ -348,7 +348,7 @@
       return ok([['الميل (%)|Slope (%)', fmt(s * 100) + '%'], ['زاوية الميل|Angle', fmt(ang) + '°'], ['النسبة|Ratio', v.r > 0 ? '1 : ' + fmt(v.n / v.r, 2) : '—']], 'slope% = rise ÷ run × 100\nangle = atan(rise ÷ run)', 'الميل = الارتفاع الرأسي ÷ المسافة الأفقية، والزاوية = ظل الزاوية العكسي.|Slope = rise ÷ run; the angle is the inverse tangent.');
     }
   });
-  add('stairs', 'eng', 'ruler', 'أبعاد الدرج|Stair dimensions', {
+  add('stairs', 'eng', 'ruler', 'أبعاد الدرج|Stair dimensions', { est: 'أبعاد مبدئية وفق معيارك أنت؛ ليست تصميماً إنشائياً ولا التزاماً بكود بناء محدد.|Preliminary dimensions based on your own criteria; not a structural design nor compliance with any building code.',
     grp: A1, warn: WARN, fields: [N('H', 'الارتفاع الكلي بين الطابقين (سم)|Total rise (cm)', 300), N('R', 'ارتفاع القائمة المطلوب (سم)|Target riser height (cm)', 17, { v: '17' }), N('T', 'عمق النائمة (سم)|Tread depth (cm)', 28, { v: '28' }), Z('mn', 'أدنى قيمة لـ 2R+T تحددها (سم)|Your minimum 2R+T (cm)', 60, { v: '60' }), Z('mx', 'أعلى قيمة لـ 2R+T تحددها (سم)|Your maximum 2R+T (cm)', 64, { v: '64' })],
     run: v => {
       if (v.mx < v.mn) bad('الحد الأعلى أقل من الحد الأدنى|Maximum is below minimum');
